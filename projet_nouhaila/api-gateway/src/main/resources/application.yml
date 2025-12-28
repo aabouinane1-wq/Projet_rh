@@ -1,0 +1,80 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:4200"
+              - "http://localhost:3000"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            exposedHeaders:
+              - "Authorization"
+            allowCredentials: true
+      routes:
+        # Auth routes - forward to employee-service
+        - id: auth-login
+          uri: lb://employee-service
+          predicates:
+            - Path=/auth/login
+          filters:
+            - RewritePath=/auth/login, /auth/login
+        - id: auth-register
+          uri: lb://employee-service
+          predicates:
+            - Path=/auth/register
+          filters:
+            - RewritePath=/auth/register, /auth/register
+        # Employee service routes
+        - id: employee-service
+          uri: lb://employee-service
+          predicates:
+            - Path=/employees/**
+        # Leave service routes
+        - id: leave-service
+          uri: lb://leave-service
+          predicates:
+            - Path=/leaves/**
+        # Advance service routes
+        - id: advance-service
+          uri: lb://advance-service
+          predicates:
+            - Path=/advances/**
+        # Attendance service routes
+        - id: attendance-service
+          uri: lb://attendance-service
+          predicates:
+            - Path=/attendance/**
+        # AI support service routes
+        - id: ai-support-service
+          uri: lb://ai-support-service
+          predicates:
+            - Path=/ai/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+

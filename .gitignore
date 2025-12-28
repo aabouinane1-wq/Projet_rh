@@ -1,0 +1,94 @@
+# ========================
+# IDE & Editor
+# ========================
+.idea/
+*.iml
+*.iws
+.vscode/
+*.sublime-*
+*.swp
+*.swo
+*~
+
+# ========================
+# Java / Maven / Spring Boot
+# ========================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+*.tmp
+
+# Spring Boot
+*.pid
+application-*.properties
+!application.properties
+!application.yml
+
+# ========================
+# Angular / Node.js
+# ========================
+node_modules/
+dist/
+.angular/
+.npm/
+*.tsbuildinfo
+
+# Angular cache
+.angular/cache/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ========================
+# Environment & Secrets
+# ========================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ========================
+# OS Generated
+# ========================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ========================
+# Build & Compiled
+# ========================
+build/
+out/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# ========================
+# Test & Coverage
+# ========================
+coverage/
+*.lcov
+.nyc_output/
+test-results/
+surefire-reports/
+
+# ========================
+# Misc
+# ========================
+*.bak
+*.backup
+*.orig
+.cache/
